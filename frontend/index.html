@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RentAR - Alquiler de Vehículos</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html">
+        <span>Rent</span>AR
+      </a>
+      <nav>
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="vehiculos.html">Vehículos</a></li>
+          <li><a href="beneficios.html">Servicios</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+        </ul>
+      </nav>
+      <div class="actions" id="nav-actions">
+        <a class="button-alt" href="login.html">Iniciar sesión</a>
+        <a class="button" href="register.html">Registrarse</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero" id="inicio">
+      <div class="hero-copy">
+        <span class="eyebrow">Renta de autos en Guatemala</span>
+        <h1>La forma más rápida de rentar un vehículo en el país</h1>
+        <p>Reserva tu auto, SUV, pickup o minibús con entrega en los principales aeropuertos y oficinas de Guatemala.</p>
+        <div class="hero-actions">
+          <a class="button" href="vehiculos.html">Ver vehículos</a>
+          <a class="button-alt" href="contacto.html">Contáctanos</a>
+        </div>
+        <div class="hero-info-grid">
+          <div class="info-card">
+            <strong>24/7</strong>
+            <span>Atención y entrega de vehículos</span>
+          </div>
+          <div class="info-card">
+            <strong id="stat-total">...</strong>
+            <span id="stat-total-label">Cargando flota...</span>
+          </div>
+          <div class="info-card">
+            <strong id="stat-disponible">...</strong>
+            <span id="stat-disponible-label">Disponibles ahora</span>
+          </div>
+        </div>
+      </div>
+
+      <aside class="reserve-card">
+        <div class="reserve-header">
+          <h2>Haz una reservación</h2>
+          <p>Elige fecha, aeropuerto y vehículo con rapidez.</p>
+        </div>
+        <form class="reserve-form">
+          <div class="form-row two-col">
+            <div class="field">
+              <label for="name">Nombre</label>
+              <input id="name" type="text" class="input" placeholder="Tu nombre">
+            </div>
+            <div class="field">
+              <label for="lastname">Apellido</label>
+              <input id="lastname" type="text" class="input" placeholder="Tu apellido">
+            </div>
+          </div>
+          <div class="form-row">
+            <label for="email">Email</label>
+            <input id="email" type="email" class="input" placeholder="ejemplo@mail.com">
+          </div>
+          <div class="form-row">
+            <label for="phone">Teléfono</label>
+            <input id="phone" type="tel" class="input" placeholder="502 1234 5678">
+          </div>
+          <div class="form-row">
+            <label for="car-type">Tipo de auto</label>
+            <select id="car-type" class="input">
+              <option selected>Selecciona un tipo</option>
+              <option>Sedán</option>
+              <option>SUV</option>
+              <option>Pickup</option>
+              <option>Camioneta</option>
+              <option>Minibús</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <label for="start-date">Fecha de renta</label>
+            <input id="start-date" type="date" class="input" value="2026-05-20">
+          </div>
+          <div class="form-row">
+            <label for="days">¿Cuántos días?</label>
+            <select id="days" class="input">
+              <option selected>Selecciona días</option>
+              <option>1 día</option>
+              <option>2 días</option>
+              <option>3 días</option>
+              <option>4 días</option>
+              <option>5 días</option>
+              <option>6 días</option>
+              <option>7 días</option>
+              <option>8 días</option>
+              <option>9 días</option>
+              <option>10 días</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <label for="pickup-airport">Aeropuerto de recogida</label>
+            <select id="pickup-airport" class="input">
+              <option selected>Elige aeropuertos</option>
+              <option>Aeropuerto Internacional La Aurora</option>
+              <option>Aeropuerto Internacional Mundo Maya / Santa Elena</option>
+              <option>Aeropuerto Quetzaltenango (La Esperanza)</option>
+              <option>Aeropuerto Internacional de Retalhuleu</option>
+              <option>Aeropuerto de Puerto Barrios</option>
+              <option>Aeropuerto San José (Petén)</option>
+              <option>Aeropuerto de Cobán</option>
+              <option>Aeropuerto de Huehuetenango</option>
+              <option>Aeropuerto de Chiquimula</option>
+              <option>Aeropuerto de Puerto San José</option>
+              <option>Aeropuerto de Monterrico</option>
+              <option>Aeropuerto de San Marcos</option>
+              <option>Aeropuerto de Poptún</option>
+              <option>Aeropuerto El Naranjo (Izabal)</option>
+            </select>
+          </div>
+          <button class="button submit-button" type="button"
+                  onclick="window.location.href='vehiculos.html'">Ver vehículos disponibles</button>
+        </form>
+      </aside>
+    </section>
+
+    <section class="features section">
+      <div class="feature-item">
+        <h3>Servicio 24/7</h3>
+        <p>Entrega y recepción en cualquier horario.</p>
+      </div>
+      <div class="feature-item">
+        <h3>Flota amplia</h3>
+        <p>Vehículos nuevos y revisados para tu viaje.</p>
+      </div>
+      <div class="feature-item">
+        <h3>Precios claros</h3>
+        <p>Pagos transparentes sin cargos sorpresa.</p>
+      </div>
+      <div class="feature-item">
+        <h3>Soporte rápido</h3>
+        <p>Atención por WhatsApp y teléfono al instante.</p>
+      </div>
+    </section>
+
+    <section class="section" id="vehiculos">
+      <div class="section-heading">
+        <h2>Vehículos en renta</h2>
+        <p id="vehicles-section-desc">Cargando flota...</p>
+      </div>
+      <div class="vehicle-grid" id="vehicles-showcase">
+        <!-- Se llena dinámicamente desde la API -->
+        <div style="grid-column:1/-1; text-align:center; padding: 2rem 0; color: var(--muted);">
+          Cargando vehículos...
+        </div>
+      </div>
+      <div style="text-align:center; margin-top: 2rem;">
+        <a class="button" href="vehiculos.html" id="ver-todos-btn">Ver todos los vehículos</a>
+      </div>
+    </section>
+
+    <section class="section" id="contacto">
+      <div class="section-heading">
+        <h2>Contáctanos</h2>
+        <p>Estamos listos para ayudarte con tu reserva y la entrega en aeropuerto.</p>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-card">
+          <h3>Teléfono</h3>
+          <p>(502) 2261-3575</p>
+        </div>
+        <div class="contact-card">
+          <h3>WhatsApp</h3>
+          <p>(502) 4019-3131</p>
+        </div>
+        <div class="contact-card">
+          <h3>Correo</h3>
+          <p>hola@rentar.com</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <p>© 2026 RentAR. Todos los derechos reservados.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#inicio">Inicio</a>
+        <a href="#vehiculos">Vehículos</a>
+        <a href="#contacto">Contacto</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const token = localStorage.getItem('authToken');
+    const userData = localStorage.getItem('user');
+
+    const STATUS_LABELS = { disponible: 'Disponible', ocupado: 'Ocupado', proximo: 'Próximamente' };
+    const STATUS_CLASSES = {
+      disponible: 'status-pill--active',
+      ocupado: 'status-pill--completed',
+      proximo: 'status-pill--warning'
+    };
+
+    // ─── Adaptar nav si el usuario ya inició sesión ──────────
+    if (token && userData) {
+      const user = JSON.parse(userData);
+      document.getElementById('nav-actions').innerHTML = `
+        <a class="button-alt" href="dashboard.html">Mi cuenta</a>
+        <a class="button" href="vehiculos.html">Reservar</a>
+      `;
+    }
+
+    // ─── Cargar vehículos (endpoint público, no requiere sesión) ─
+    fetch('http://127.0.0.1:8000/api/vehiculos', {
+      headers: { Accept: 'application/json' }
+    })
+    .then(res => res.ok ? res.json() : Promise.reject())
+    .then(vehiculos => {
+      const total = vehiculos.length;
+      const disponibles = vehiculos.filter(v => v.status === 'disponible').length;
+      const ocupados = vehiculos.filter(v => v.status === 'ocupado').length;
+
+      // Actualizar stats del hero
+      document.getElementById('stat-total').textContent = total;
+      document.getElementById('stat-total-label').textContent = 'Vehículos en la flota';
+      document.getElementById('stat-disponible').textContent = disponibles;
+      document.getElementById('stat-disponible-label').textContent =
+        `Disponibles · ${ocupados} ocupados`;
+
+      document.getElementById('vehicles-section-desc').textContent =
+        `${total} vehículos en nuestra flota · ${disponibles} disponibles ahora mismo.`;
+
+      if (vehiculos.length === 0) {
+        document.getElementById('vehicles-showcase').innerHTML =
+          `<p style="grid-column:1/-1; text-align:center; color:var(--muted);">No hay vehículos registrados aún.</p>`;
+        return;
+      }
+
+      // Mostrar hasta 6 vehículos en el showcase
+      const muestra = vehiculos.slice(0, 6);
+
+      document.getElementById('vehicles-showcase').innerHTML = muestra.map(v => {
+        const imgHtml = v.imagen_url
+          ? `<img class="vehicle-img" src="${v.imagen_url}" alt="${v.marca} ${v.modelo}">`
+          : `<div style="background:linear-gradient(135deg,#071a41,#1664ff);
+                         height:160px; display:flex; align-items:center; justify-content:center;">
+               <span style="font-size:2.8rem; font-weight:800; color:rgba(255,255,255,0.15);
+                            text-transform:uppercase; letter-spacing:0.08em;">
+                 ${v.marca.substring(0, 3)}
+               </span>
+             </div>`;
+
+        const disponibleLabel = v.disponible_en_label
+          ? `<p style="font-size:0.82rem; color:#7a5300; margin:0.25rem 0 0;">${v.disponible_en_label}</p>`
+          : '';
+
+        let actionBtn;
+        if (token) {
+          actionBtn = v.status === 'disponible'
+            ? `<a class="button" href="vehiculos.html">Reservar ahora</a>`
+            : `<button class="button button--disabled" disabled>No disponible</button>`;
+        } else {
+          actionBtn = `<a class="button-alt" href="login.html">Iniciar sesión para reservar</a>`;
+        }
+
+        return `
+          <article class="vehicle-card">
+            ${imgHtml}
+            <div class="vehicle-card__content">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; flex-wrap:wrap;">
+                <h3 style="margin:0;">${v.marca} ${v.modelo}</h3>
+                <span class="status-pill ${STATUS_CLASSES[v.status] || ''}" style="font-size:0.72rem; white-space:nowrap;">
+                  ${STATUS_LABELS[v.status] || v.status}
+                </span>
+              </div>
+              <p style="color:#596f95; margin:0.25rem 0 0; font-size:0.88rem;">${v.placa} &middot; ${v.year}</p>
+              ${disponibleLabel}
+              ${actionBtn}
+            </div>
+          </article>
+        `;
+      }).join('');
+    })
+    .catch(() => {
+      document.getElementById('stat-total').textContent = '+50';
+      document.getElementById('stat-total-label').textContent = 'Vehículos en la flota';
+      document.getElementById('stat-disponible').textContent = 'Disponibles';
+      document.getElementById('stat-disponible-label').textContent = 'Reserva en línea';
+      document.getElementById('vehicles-showcase').innerHTML =
+        `<p style="grid-column:1/-1; text-align:center; color:var(--muted);">
+           No se pudo conectar al servidor. Verifica que el backend esté activo.
+         </p>`;
+    });
+  </script>
+</body>
+</html>

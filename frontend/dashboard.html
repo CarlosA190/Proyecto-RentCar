@@ -1,0 +1,293 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard | RentAR</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header>
+    <div class="container nav-inner">
+      <a class="brand" href="../index.html">
+        <span>Rent</span>AR
+      </a>
+      <nav>
+        <ul>
+          <li><a href="vehiculos.html">Vehículos</a></li>
+          <li><a href="beneficios.html">Beneficios</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+          <li id="admin-nav-link" style="display:none;"><a href="admin.html">Administración</a></li>
+          <li><a href="login.html" id="logout-link" class="small-link">Cerrar sesión</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container auth-page">
+    <section class="hero" style="grid-template-columns: minmax(0, 1.1fr); gap: 2rem;">
+      <div class="hero-text">
+        <p class="highlight">Panel de cliente</p>
+        <h1>Mis alquileres asignados</h1>
+        <p>Revisa tus vehículos, fechas de inicio y fin, y el estado real de tus reservas.</p>
+      </div>
+
+      <div class="form-card" style="background: rgba(255,255,255,0.04);">
+        <div class="form-card__header">
+          <h2 id="user-name">Bienvenido</h2>
+          <p id="user-email">Cargando datos...</p>
+        </div>
+        <div class="dashboard-summary" id="summary-cards">
+          <div class="card">
+            <h3 id="total-rentals">0</h3>
+            <p>Alquileres asignados</p>
+          </div>
+          <div class="card">
+            <h3 id="active-rentals">0</h3>
+            <p>Alquileres vigentes</p>
+          </div>
+          <div class="card">
+            <h3 id="completed-rentals">0</h3>
+            <p>Alquileres finalizados</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-card" style="padding-top: 0;">
+        <h2>Vehículos asignados</h2>
+        <p style="color: var(--muted); margin-bottom: 1.5rem;">Consulta tus reservas y verifica el estado de cada una.</p>
+
+        <div id="dashboard-message" class="message">Cargando tus alquileres...</div>
+        <div style="overflow-x:auto;">
+          <table class="rental-table" id="rentals-table">
+            <thead>
+              <tr>
+                <th>Vehículo</th>
+                <th>Asignado</th>
+                <th>Finaliza</th>
+                <th>Días</th>
+                <th>Costo diario</th>
+                <th>Estado</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container footer">
+    <small>© 2026 RentAR. Dashboard de cliente.</small>
+  </footer>
+
+  <script>
+    const token = localStorage.getItem('authToken');
+    const userData = localStorage.getItem('user');
+    const userName = document.getElementById('user-name');
+    const userEmail = document.getElementById('user-email');
+    const dashboardMessage = document.getElementById('dashboard-message');
+    const rentalsTableBody = document.querySelector('#rentals-table tbody');
+    const totalRentals = document.getElementById('total-rentals');
+    const activeRentals = document.getElementById('active-rentals');
+    const completedRentals = document.getElementById('completed-rentals');
+    const logoutLink = document.getElementById('logout-link');
+
+    // 🔹 Funciones corregidas para fechas y estados
+    function parseDate(value) {
+      if (!value) return new Date(NaN);
+      return new Date(value);
+    }
+
+    function toLocalDay(value) {
+      const date = parseDate(value);
+      if (isNaN(date)) return new Date(NaN);
+      return new Date(date.getFullYear(), date.getMonth(), date.getDate());
+    }
+
+    function daysBetween(startValue, endValue) {
+      const start = toLocalDay(startValue);
+      const end = toLocalDay(endValue);
+      if (isNaN(start) || isNaN(end)) return null;
+      const msPerDay = 1000 * 60 * 60 * 24;
+      return Math.round((end - start) / msPerDay);
+    }
+
+    function getRentalState(inicio, fin) {
+      const now = toLocalDay(new Date());
+      const startDay = toLocalDay(inicio);
+      const endDay = toLocalDay(fin);
+
+      if (isNaN(startDay) || isNaN(endDay)) return 'Pendiente';
+      if (now < startDay) return 'Pendiente';
+      if (now > endDay) return 'Finalizado';
+
+      const daysLeft = daysBetween(now, endDay);
+      if (daysLeft === 0) return 'Hoy finaliza';
+      if (daysLeft <= 2) return 'Finaliza pronto';
+      if (daysLeft <= 5) return 'Próximo a finalizar';
+      return 'Activo';
+    }
+
+    function formatDaysLabel(inicio, fin) {
+      const status = getRentalState(inicio, fin);
+      if (status === 'Finalizado') return 'Finalizado';
+
+      const now = toLocalDay(new Date());
+      const startDay = toLocalDay(inicio);
+      const endDay = toLocalDay(fin);
+
+      if (isNaN(startDay) || isNaN(endDay)) return '-';
+
+      if (now < startDay) {
+        const daysToStart = daysBetween(now, startDay);
+        return daysToStart === 0 ? 'Hoy inicia' : `Comienza en ${daysToStart} días`;
+      }
+
+      const daysLeft = daysBetween(now, endDay);
+      if (status === 'Hoy finaliza') return 'Hoy';
+      if (status === 'Finaliza pronto') return `Finaliza pronto (${daysLeft} días)`;
+      if (status === 'Próximo a finalizar') return `Próximo a finalizar (${daysLeft} días)`;
+      return `Faltan ${daysLeft} días`;
+    }
+
+    function formatDate(value) {
+      const date = parseDate(value);
+      return isNaN(date)
+        ? 'N/A'
+        : date.toLocaleDateString('es-ES', { year: 'numeric', month: 'short', day: 'numeric' });
+    }
+
+    function formatCurrency(value) {
+      return new Intl.NumberFormat('es-ES', {
+        style: 'currency',
+        currency: 'USD',
+        minimumFractionDigits: 2,
+      }).format(Number(value) || 0);
+    }
+
+    function computeDailyCost(alquiler) {
+      const precio = Number(alquiler.precio) || 0;
+      const horas = Number(alquiler.horas) || 0;
+      if (horas > 0) {
+        return formatCurrency((precio / horas) * 24);
+      }
+      return formatCurrency(precio);
+    }
+
+    if (!token) {
+      window.location.href = 'login.html';
+    }
+
+    const user = userData ? JSON.parse(userData) : null;
+    if (!user) {
+      window.location.href = 'login.html';
+    }
+
+    let vehiculosMap = {};
+
+    if (user) {
+      userName.textContent = `Hola, ${user.name || user.email || 'cliente'}`;
+      userEmail.textContent = user.email ? `Correo: ${user.email}` : 'Cuenta activa';
+
+      // Mostrar link de admin solo si el usuario es administrador
+      if (user.is_admin) {
+        document.getElementById('admin-nav-link').style.display = '';
+      }
+    }
+
+    logoutLink.addEventListener('click', event => {
+      event.preventDefault();
+      localStorage.removeItem('authToken');
+      localStorage.removeItem('user');
+      window.location.href = 'login.html';
+    });
+
+    async function loadVehiculos() {
+      try {
+        const res = await fetch('http://127.0.0.1:8000/api/vehiculos', {
+          headers: { Authorization: `Bearer ${token}`, Accept: 'application/json' }
+        });
+        if (res.ok) {
+          const list = await res.json();
+          list.forEach(v => {
+            vehiculosMap[v.id] = `${v.marca} ${v.modelo} (${v.placa})`;
+          });
+        }
+      } catch (_) {}
+    }
+
+    async function loadRentals() {
+      try {
+        const response = await fetch('http://127.0.0.1:8000/api/alquileres', {
+          headers: {
+            Authorization: `Bearer ${token}`,
+            Accept: 'application/json'
+          }
+        });
+
+        if (!response.ok) {
+          throw new Error('No se pudieron cargar los alquileres. Por favor inicia sesión de nuevo.');
+        }
+
+        const rentals = await response.json();
+        const uniqueRentals = Array.from(
+          new Map(rentals.map(item => [item.id || `${item.correo}-${item.vehiculo_id}-${item.inicio}-${item.fin}`, item])).values()
+        );
+
+        const filtered = uniqueRentals.filter(item => {
+          if (!user) return false;
+          return [item.correo, item.cliente].includes(user.email) || [item.correo, item.cliente].includes(user.name);
+        });
+
+                if (!filtered.length) {
+          dashboardMessage.textContent = 'No hay vehículos asignados para esta cuenta.';
+          return;
+        }
+
+        dashboardMessage.textContent = '';
+
+        const active = filtered.filter(item => {
+          const status = getRentalState(item.inicio, item.fin);
+          return ['Activo', 'Próximo a finalizar', 'Finaliza pronto', 'Hoy finaliza'].includes(status);
+        }).length;
+
+        const completed = filtered.filter(item => getRentalState(item.inicio, item.fin) === 'Finalizado').length;
+
+        totalRentals.textContent = filtered.length;
+        activeRentals.textContent = active;
+        completedRentals.textContent = completed;
+
+        rentalsTableBody.innerHTML = filtered.map(item => {
+          const status = getRentalState(item.inicio, item.fin);
+          const statusClass = status === 'Activo'
+            ? 'status-pill--active'
+            : status === 'Finalizado'
+            ? 'status-pill--completed'
+            : status === 'Próximo a finalizar'
+            ? 'status-pill--warning'
+            : status === 'Finaliza pronto' || status === 'Hoy finaliza'
+            ? 'status-pill--urgent'
+            : 'status-pill--pending';
+
+          const daysText = formatDaysLabel(item.inicio, item.fin);
+          return `
+            <tr>
+              <td>${vehiculosMap[item.vehiculo_id] || 'Vehículo #' + item.vehiculo_id}</td>
+              <td>${formatDate(item.inicio)}</td>
+              <td>${formatDate(item.fin)}</td>
+              <td>${daysText}</td>
+              <td>${computeDailyCost(item)}</td>
+              <td><span class="status-pill ${statusClass}">${status}</span></td>
+            </tr>
+          `;
+        }).join('');
+      } catch (error) {
+        dashboardMessage.textContent = error.message;
+      }
+    }
+
+    loadVehiculos().then(() => loadRentals());
+  </script>
+</body>
+</html>

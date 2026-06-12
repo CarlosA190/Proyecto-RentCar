@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vehículos | RentAR</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header>
+    <div class="container nav-inner">
+      <a class="brand" href="../index.html">
+        <span>Rent</span>AR
+      </a>
+      <nav>
+        <ul>
+          <li><a href="vehiculos.html" style="color: var(--text);">Vehículos</a></li>
+          <li><a href="beneficios.html">Beneficios</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+          <li><a href="dashboard.html">Mi cuenta</a></li>
+          <li><a href="login.html" id="logout-link" class="small-link">Cerrar sesión</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <section class="page-hero">
+      <p class="highlight">Flota en tiempo real</p>
+      <h1>Vehículos disponibles</h1>
+      <p>Consulta el estado actual de nuestra flota y reserva al instante.</p>
+    </section>
+
+    <!-- Buscador -->
+    <div style="margin-bottom: 1rem;">
+      <input type="text" class="input" id="search-input"
+             placeholder="Buscar por marca o modelo..."
+             style="max-width: 360px;">
+    </div>
+
+    <!-- Filtros de estado -->
+    <div class="filter-tabs">
+      <button class="filter-btn active" data-filter="todos">Todos</button>
+      <button class="filter-btn" data-filter="disponible">Disponibles</button>
+      <button class="filter-btn" data-filter="ocupado">Ocupados</button>
+      <button class="filter-btn" data-filter="proximo">Próximamente</button>
+    </div>
+
+    <p id="vehiculos-message" class="message" style="color: var(--muted);">Cargando vehículos...</p>
+
+    <div class="vehicle-grid" id="vehiculos-grid" style="margin-bottom: 80px;"></div>
+
+  </main>
+
+  <!-- Modal de alquiler -->
+  <div class="modal-overlay" id="modal-overlay">
+    <div class="modal-card">
+      <button class="modal-close" id="modal-close" title="Cerrar">&times;</button>
+      <h2>Alquilar vehículo</h2>
+      <p id="modal-vehicle-label">Selecciona las fechas de tu reserva.</p>
+
+      <form id="alquiler-form">
+        <input type="hidden" id="modal-vehiculo-id">
+
+        <div class="form-field">
+          <label>Nombre del cliente</label>
+          <input type="text" class="input" id="modal-cliente" placeholder="Tu nombre completo" required>
+        </div>
+
+        <div class="form-field">
+          <label>Correo electrónico</label>
+          <input type="email" class="input" id="modal-correo" placeholder="tu@correo.com" required>
+        </div>
+
+        <div class="form-field">
+          <label>Fecha de inicio</label>
+          <input type="date" class="input" id="modal-inicio" required>
+        </div>
+
+        <div class="form-field">
+          <label>Fecha de fin</label>
+          <input type="date" class="input" id="modal-fin" required>
+        </div>
+
+        <div class="form-field">
+          <label>Precio por día (USD)</label>
+          <input type="number" class="input" id="modal-precio-dia" placeholder="Ej: 50" min="1" required>
+        </div>
+
+        <p id="modal-price-preview" style="color: #596f95; font-size: 0.9rem; margin: 0 0 1rem;"></p>
+
+        <button type="submit" class="button">Confirmar reserva</button>
+        <p class="message" id="modal-message"></p>
+      </form>
+    </div>
+  </div>
+
+  <footer class="container footer">
+    <small>© 2026 RentAR. Todos los derechos reservados.</small>
+  </footer>
+
+  <script>
+    const token = localStorage.getItem('authToken');
+    const userData = localStorage.getItem('user');
+
+    if (!token || !userData) {
+      window.location.href = 'login.html';
+    }
+
+    const logoutLink = document.getElementById('logout-link');
+    logoutLink.addEventListener('click', (e) => {
+      e.preventDefault();
+      localStorage.removeItem('authToken');
+      localStorage.removeItem('user');
+      window.location.href = 'login.html';
+    });
+
+    // Fecha mínima del modal = hoy
+    const today = new Date().toISOString().split('T')[0];
+    document.getElementById('modal-inicio').min = today;
+    document.getElementById('modal-fin').min = today;
+
+    // ─── Etiquetas y estilos por estado ──────────────────────
+
+    const STATUS_LABELS = {
+      disponible: 'Disponible',
+      ocupado: 'Ocupado',
+      proximo: 'Próximamente'
+    };
+
+    const STATUS_CLASSES = {
+      disponible: 'status-pill--active',
+      ocupado: 'status-pill--completed',
+      proximo: 'status-pill--warning'
+    };
+
+    // ─── Construir tarjeta HTML de un vehículo ────────────────
+
+    function buildVehicleCard(v) {
+      const label = STATUS_LABELS[v.status] || v.status;
+      const pillClass = STATUS_CLASSES[v.status] || '';
+      const canRent = v.status === 'disponible';
+
+      const disponibleHtml = v.disponible_en_label
+        ? `<p class="card-disponible">${v.disponible_en_label}</p>`
+        : '';
+
+      const btnHtml = canRent
+        ? `<button class="button" onclick="openModal(${v.id}, '${v.marca} ${v.modelo}')">Alquilar</button>`
+        : `<button class="button button--disabled" disabled>No disponible</button>`;
+
+      const imgHtml = v.imagen_url
+        ? `<img class="vehicle-img" src="${v.imagen_url}" alt="${v.marca} ${v.modelo}">`
+        : '';
+
+      return `
+        <article class="vehicle-card--dark">
+          ${imgHtml}
+          <div class="vehicle-card__content">
+            <div class="vehicle-card__top">
+              <h3>${v.marca} ${v.modelo}</h3>
+              <span class="status-pill ${pillClass}">${label}</span>
+            </div>
+            <p class="vehicle-plate">${v.placa} &middot; ${v.year}</p>
+            ${disponibleHtml}
+            ${btnHtml}
+          </div>
+        </article>
+      `;
+    }
+
+    // ─── Estado de la lista ───────────────────────────────────
+
+    let todosLosVehiculos = [];
+    let filtroActivo = 'todos';
+
+    // ─── Fetch de vehículos desde la API ─────────────────────
+
+    async function loadVehiculos(statusFilter = 'todos') {
+      filtroActivo = statusFilter;
+      const message = document.getElementById('vehiculos-message');
+      const grid = document.getElementById('vehiculos-grid');
+      message.textContent = 'Cargando vehículos...';
+      message.style.color = 'var(--muted)';
+      grid.innerHTML = '';
+
+      const url = statusFilter === 'todos'
+        ? 'http://127.0.0.1:8000/api/vehiculos'
+        : `http://127.0.0.1:8000/api/vehiculos?status=${statusFilter}`;
+
+      try {
+        const response = await fetch(url, {
+          headers: {
+            Authorization: `Bearer ${token}`,
+            Accept: 'application/json'
+          }
+        });
+
+        if (!response.ok) {
+          if (response.status === 401) {
+            window.location.href = 'login.html';
+            return;
+          }
+          throw new Error('No se pudieron cargar los vehículos.');
+        }
+
+        todosLosVehiculos = await response.json();
+        message.textContent = '';
+        renderizar(todosLosVehiculos);
+
+      } catch (err) {
+        message.textContent = err.message;
+        message.style.color = '#ff7a7a';
+      }
+    }
+
+    // ─── Renderizar tarjetas (con filtro de búsqueda) ─────────
+
+    function renderizar(vehiculos) {
+      const grid = document.getElementById('vehiculos-grid');
+      const message = document.getElementById('vehiculos-message');
+      const busqueda = document.getElementById('search-input').value.trim().toLowerCase();
+
+      const filtrados = busqueda
+        ? vehiculos.filter(v =>
+            v.marca.toLowerCase().includes(busqueda) ||
+            v.modelo.toLowerCase().includes(busqueda) ||
+            v.placa.toLowerCase().includes(busqueda))
+        : vehiculos;
+
+      if (!filtrados.length) {
+        message.textContent = 'No hay vehículos en esta categoría.';
+        message.style.color = 'var(--muted)';
+        grid.innerHTML = '';
+        return;
+      }
+
+      message.textContent = '';
+      grid.innerHTML = filtrados.map(buildVehicleCard).join('');
+    }
+
+    // ─── Búsqueda en tiempo real ──────────────────────────────
+
+    document.getElementById('search-input').addEventListener('input', () => {
+      renderizar(todosLosVehiculos);
+    });
+
+    // ─── Filtros de estado ────────────────────────────────────
+
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('search-input').value = '';
+        loadVehiculos(btn.dataset.filter);
+      });
+    });
+
+    // ─── Abrir modal ──────────────────────────────────────────
+
+    function openModal(vehiculoId, vehiculoLabel) {
+      document.getElementById('alquiler-form').reset();
+      document.getElementById('modal-vehiculo-id').value = vehiculoId;
+      document.getElementById('modal-vehicle-label').textContent = `Vehículo: ${vehiculoLabel}`;
+      document.getElementById('modal-message').textContent = '';
+      document.getElementById('modal-price-preview').textContent = '';
+      document.getElementById('modal-overlay').classList.add('modal--visible');
+    }
+
+    document.getElementById('modal-close').addEventListener('click', () => {
+      document.getElementById('modal-overlay').classList.remove('modal--visible');
+    });
+
+    document.getElementById('modal-overlay').addEventListener('click', (e) => {
+      if (e.target === e.currentTarget) {
+        document.getElementById('modal-overlay').classList.remove('modal--visible');
+      }
+    });
+
+    // ─── Previsualización del costo total ─────────────────────
+
+    function updatePricePreview() {
+      const inicio = document.getElementById('modal-inicio').value;
+      const fin = document.getElementById('modal-fin').value;
+      const precioDia = parseFloat(document.getElementById('modal-precio-dia').value) || 0;
+      const preview = document.getElementById('modal-price-preview');
+
+      if (!inicio || !fin) { preview.textContent = ''; return; }
+
+      const dias = Math.round((new Date(fin) - new Date(inicio)) / (1000 * 60 * 60 * 24));
+
+      if (dias <= 0) {
+        preview.textContent = 'La fecha de fin debe ser posterior al inicio.';
+        preview.style.color = '#ff7a7a';
+        return;
+      }
+
+      if (precioDia > 0) {
+        const total = dias * precioDia;
+        preview.textContent = `${dias} día(s) × $${precioDia}/día = Total: $${total.toFixed(2)}`;
+      } else {
+        preview.textContent = `${dias} día(s) seleccionado(s).`;
+      }
+      preview.style.color = '#596f95';
+    }
+
+    ['modal-inicio', 'modal-fin', 'modal-precio-dia'].forEach(id => {
+      document.getElementById(id).addEventListener('input', updatePricePreview);
+    });
+
+    // ─── Enviar reserva ───────────────────────────────────────
+
+    document.getElementById('alquiler-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const msg = document.getElementById('modal-message');
+      msg.textContent = 'Procesando...';
+      msg.style.color = '#ffb347';
+
+      const inicio = document.getElementById('modal-inicio').value;
+      const fin = document.getElementById('modal-fin').value;
+      const precioDia = parseFloat(document.getElementById('modal-precio-dia').value) || 0;
+      const dias = Math.round((new Date(fin) - new Date(inicio)) / (1000 * 60 * 60 * 24));
+
+      if (dias <= 0) {
+        msg.textContent = 'La fecha de fin debe ser posterior al inicio.';
+        msg.style.color = '#ff7a7a';
+        return;
+      }
+
+      const body = {
+        cliente: document.getElementById('modal-cliente').value.trim(),
+        correo: document.getElementById('modal-correo').value.trim(),
+        vehiculo_id: parseInt(document.getElementById('modal-vehiculo-id').value),
+        horas: dias * 24,
+        precio: dias * precioDia,
+        inicio: inicio,
+        fin: fin
+      };
+
+      try {
+        const response = await fetch('http://127.0.0.1:8000/api/alquileres', {
+          method: 'POST',
+          headers: {
+            Authorization: `Bearer ${token}`,
+            'Content-Type': 'application/json',
+            Accept: 'application/json'
+          },
+          body: JSON.stringify(body)
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+          const errorText = data.message
+            || (data.errors && Object.values(data.errors).flat().join(' '))
+            || 'Error al crear la reserva.';
+          throw new Error(errorText);
+        }
+
+        msg.textContent = '¡Reserva creada exitosamente!';
+        msg.style.color = '#1a6b30';
+
+        setTimeout(() => {
+          document.getElementById('modal-overlay').classList.remove('modal--visible');
+          loadVehiculos(filtroActivo);
+        }, 1400);
+
+      } catch (err) {
+        msg.textContent = err.message;
+        msg.style.color = '#ff7a7a';
+      }
+    });
+
+    // ─── Cargar al entrar ─────────────────────────────────────
+
+    loadVehiculos();
+  </script>
+</body>
+</html>

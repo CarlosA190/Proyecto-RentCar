@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panel de Administración | RentAR</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header>
+    <div class="container nav-inner">
+      <a class="brand" href="index.html">
+        <span>Rent</span>AR <span style="font-size:0.7rem; color:var(--muted); font-weight:400; margin-left:0.5rem;">Admin</span>
+      </a>
+      <nav>
+        <ul>
+          <li><a href="vehiculos.html">Vehículos</a></li>
+          <li><a href="dashboard.html">Mi cuenta</a></li>
+          <li><a href="admin.html" style="color: var(--text);">Administración</a></li>
+          <li><a href="login.html" id="logout-link" class="small-link">Cerrar sesión</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container admin-page">
+
+    <!-- Título -->
+    <div style="margin-bottom: 1.5rem;">
+      <p class="highlight">Panel de administración</p>
+      <h1 style="margin: 0.5rem 0 0.25rem;">Gestión de la flota</h1>
+      <p style="color: var(--muted); margin:0;">Agrega, edita o elimina vehículos y consulta todos los alquileres.</p>
+    </div>
+
+    <!-- Stats en tiempo real -->
+    <div class="admin-stats" id="admin-stats">
+      <div class="admin-stat-card">
+        <h3 id="s-total">—</h3>
+        <p>Total vehículos</p>
+      </div>
+      <div class="admin-stat-card">
+        <h3 id="s-disponible" style="color:#4ade80;">—</h3>
+        <p>Disponibles</p>
+      </div>
+      <div class="admin-stat-card">
+        <h3 id="s-ocupado" style="color:#94a3b8;">—</h3>
+        <p>Ocupados</p>
+      </div>
+      <div class="admin-stat-card">
+        <h3 id="s-rentals">—</h3>
+        <p>Alquileres totales</p>
+      </div>
+    </div>
+
+    <!-- Tabs de navegación -->
+    <div class="admin-tabs">
+      <button class="tab-btn active" data-tab="vehiculos">Vehículos</button>
+      <button class="tab-btn" data-tab="alquileres">Alquileres</button>
+    </div>
+
+    <!-- ═══════ TAB: VEHÍCULOS ═══════ -->
+    <div class="tab-content active" id="tab-vehiculos">
+
+      <!-- Formulario de agregar vehículo -->
+      <div class="add-vehicle-form">
+        <h3>Agregar vehículo nuevo</h3>
+        <div class="form-row-grid">
+          <div class="form-field" style="margin:0;">
+            <label>Placa</label>
+            <input type="text" class="input" id="new-placa" placeholder="Ej: ABC-123" required>
+          </div>
+          <div class="form-field" style="margin:0;">
+            <label>Año</label>
+            <input type="number" class="input" id="new-year" placeholder="Ej: 2024" min="1990" required>
+          </div>
+        </div>
+        <div class="form-row-grid">
+          <div class="form-field" style="margin:0;">
+            <label>Marca</label>
+            <input type="text" class="input" id="new-marca" placeholder="Ej: Toyota" required>
+          </div>
+          <div class="form-field" style="margin:0;">
+            <label>Modelo</label>
+            <input type="text" class="input" id="new-modelo" placeholder="Ej: Corolla" required>
+          </div>
+        </div>
+        <div class="file-input-wrap" style="margin-top:0.5rem;">
+          <label>Imagen del vehículo (opcional)</label>
+          <input type="file" class="input" id="new-imagen" accept="image/*">
+        </div>
+        <div id="new-imagen-preview" style="margin-top:0.5rem; display:none;">
+          <img id="new-imagen-preview-img" src="" alt="Vista previa"
+               style="height:100px; border-radius:8px; object-fit:cover;">
+        </div>
+        <button class="button" id="btn-add-vehicle" style="margin-top:0.75rem;">
+          Agregar vehículo
+        </button>
+        <p class="message" id="add-vehicle-msg"></p>
+      </div>
+
+      <!-- Tabla de vehículos -->
+      <div class="section-header-row">
+        <h2>Flota registrada</h2>
+        <button class="button-alt" style="padding:0.5rem 1rem; font-size:0.88rem; border-radius:10px; cursor:pointer; border:1px solid rgba(255,255,255,0.15);"
+                onclick="loadVehiculos()">Actualizar</button>
+      </div>
+
+      <p id="vehiculos-msg" style="color:var(--muted);">Cargando vehículos...</p>
+
+      <div class="admin-table-wrap">
+        <table class="admin-table" id="vehiculos-table">
+          <thead>
+            <tr>
+              <th>Foto</th>
+              <th>ID</th>
+              <th>Placa</th>
+              <th>Marca</th>
+              <th>Modelo</th>
+              <th>Año</th>
+              <th>Estado</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="vehiculos-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ═══════ TAB: ALQUILERES ═══════ -->
+    <div class="tab-content" id="tab-alquileres">
+
+      <div class="section-header-row">
+        <h2>Todos los alquileres</h2>
+        <button class="button-alt" style="padding:0.5rem 1rem; font-size:0.88rem; border-radius:10px; cursor:pointer; border:1px solid rgba(255,255,255,0.15);"
+                onclick="loadAlquileres()">Actualizar</button>
+      </div>
+
+      <p id="alquileres-msg" style="color:var(--muted);">Cargando alquileres...</p>
+
+      <div class="admin-table-wrap">
+        <table class="admin-table" id="alquileres-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Cliente</th>
+              <th>Correo</th>
+              <th>Vehículo</th>
+              <th>Inicio</th>
+              <th>Fin</th>
+              <th>Precio</th>
+              <th>Estado</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="alquileres-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Modal de editar vehículo -->
+  <div class="edit-modal-overlay" id="edit-modal">
+    <div class="modal-card">
+      <button class="modal-close" id="edit-modal-close">&times;</button>
+      <h2>Editar vehículo</h2>
+      <p id="edit-modal-label" style="color:#596f95; margin: 0 0 1.5rem;"></p>
+
+      <input type="hidden" id="edit-id">
+
+      <div class="form-field">
+        <label>Placa</label>
+        <input type="text" class="input" id="edit-placa">
+      </div>
+      <div class="form-field">
+        <label>Marca</label>
+        <input type="text" class="input" id="edit-marca">
+      </div>
+      <div class="form-field">
+        <label>Modelo</label>
+        <input type="text" class="input" id="edit-modelo">
+      </div>
+      <div class="form-field">
+        <label>Año</label>
+        <input type="number" class="input" id="edit-year" min="1990">
+      </div>
+
+      <button class="button" id="btn-save-edit" style="cursor:pointer; border:none;">
+        Guardar cambios
+      </button>
+      <p class="message" id="edit-msg"></p>
+
+      <hr class="modal-divider">
+
+      <p style="font-weight:600; color:#071a41; margin:0 0 0.75rem;">Imagen del vehículo</p>
+
+      <div class="img-preview-wrap" id="edit-img-preview-wrap">
+        <div class="img-preview-placeholder" id="edit-img-placeholder">Sin imagen asignada</div>
+        <img id="edit-img-current" src="" alt="Imagen actual"
+             style="display:none; width:100%; max-height:180px; object-fit:cover; border-radius:12px;">
+      </div>
+
+      <div class="file-input-wrap">
+        <label>Subir nueva imagen</label>
+        <input type="file" class="input" id="edit-imagen" accept="image/*">
+      </div>
+
+      <button class="button" id="btn-upload-img"
+              style="cursor:pointer; border:none; margin-top:0.75rem; background:linear-gradient(135deg,#1e4da0,#0f6cff);">
+        Subir imagen
+      </button>
+      <p class="message" id="edit-img-msg"></p>
+    </div>
+  </div>
+
+  <footer class="container footer">
+    <small>© 2026 RentAR · Panel de administración</small>
+  </footer>
+
+  <script>
+    const token = localStorage.getItem('authToken');
+    const userData = localStorage.getItem('user');
+
+    if (!token || !userData) {
+      window.location.href = 'login.html';
+    }
+
+    const currentUser = userData ? JSON.parse(userData) : null;
+
+    // Solo admins pueden entrar a esta página
+    if (!currentUser || !currentUser.is_admin) {
+      alert('Acceso denegado. Esta área es solo para administradores.');
+      window.location.href = 'dashboard.html';
+    }
+
+    document.getElementById('logout-link').addEventListener('click', (e) => {
+      e.preventDefault();
+      localStorage.removeItem('authToken');
+      localStorage.removeItem('user');
+      window.location.href = 'login.html';
+    });
+
+    // ─── Tabs ─────────────────────────────────────────────────
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+        if (btn.dataset.tab === 'alquileres') loadAlquileres();
+      });
+    });
+
+    // ─── Helpers ──────────────────────────────────────────────
+
+    const STATUS_LABELS = { disponible: 'Disponible', ocupado: 'Ocupado', proximo: 'Reservado' };
+    const STATUS_CLASSES = {
+      disponible: 'status-pill--active',
+      ocupado: 'status-pill--completed',
+      proximo: 'status-pill--warning'
+    };
+
+    function headers(extra = {}) {
+      return { Authorization: `Bearer ${token}`, Accept: 'application/json', ...extra };
+    }
+
+    function formatDate(val) {
+      if (!val) return '—';
+      return new Date(val).toLocaleDateString('es-ES',
+        { year: 'numeric', month: 'short', day: 'numeric' });
+    }
+
+    function formatMoney(val) {
+      return new Intl.NumberFormat('es-ES', { style: 'currency', currency: 'USD' }).format(Number(val) || 0);
+    }
+
+    function getRentalStatus(inicio, fin) {
+      const now = new Date();
+      const s = new Date(inicio);
+      const f = new Date(fin);
+      if (now < s) return { label: 'Pendiente', cls: 'status-pill--pending' };
+      if (now > f) return { label: 'Finalizado', cls: 'status-pill--completed' };
+      return { label: 'Activo', cls: 'status-pill--active' };
+    }
+
+    // ─── Mapa de vehículos (id → nombre) ─────────────────────
+
+    let vehiculosMap = {};
+    let allVehiculos = [];
+
+    // ─── Cargar vehículos ─────────────────────────────────────
+
+    async function loadVehiculos() {
+      const msg = document.getElementById('vehiculos-msg');
+      const tbody = document.getElementById('vehiculos-tbody');
+      msg.textContent = 'Cargando...';
+      tbody.innerHTML = '';
+
+      try {
+        const res = await fetch('http://127.0.0.1:8000/api/vehiculos', { headers: headers() });
+        if (!res.ok) throw new Error('No se pudo cargar la flota.');
+
+        allVehiculos = await res.json();
+        vehiculosMap = {};
+        allVehiculos.forEach(v => { vehiculosMap[v.id] = `${v.marca} ${v.modelo} (${v.placa})`; });
+
+        // Actualizar stats
+        document.getElementById('s-total').textContent = allVehiculos.length;
+        document.getElementById('s-disponible').textContent =
+          allVehiculos.filter(v => v.status === 'disponible').length;
+        document.getElementById('s-ocupado').textContent =
+          allVehiculos.filter(v => v.status === 'ocupado').length;
+
+        msg.textContent = '';
+
+        if (!allVehiculos.length) {
+          msg.textContent = 'No hay vehículos registrados.';
+          return;
+        }
+
+        tbody.innerHTML = allVehiculos.map(v => `
+          <tr>
+            <td>
+              ${v.imagen_url
+                ? `<img class="admin-thumb" src="${v.imagen_url}" alt="${v.marca}">`
+                : `<div class="admin-thumb-placeholder">Sin foto</div>`}
+            </td>
+            <td style="color:var(--muted);">#${v.id}</td>
+            <td><strong>${v.placa}</strong></td>
+            <td>${v.marca}</td>
+            <td>${v.modelo}</td>
+            <td>${v.year}</td>
+            <td>
+              <span class="status-pill ${STATUS_CLASSES[v.status] || ''}">
+                ${STATUS_LABELS[v.status] || v.status}
+              </span>
+              ${v.disponible_en_label ? `<br><small style="color:var(--muted); font-size:0.75rem;">${v.disponible_en_label}</small>` : ''}
+            </td>
+            <td>
+              <button class="btn-sm btn-edit" onclick="openEditModal(${v.id})">Editar</button>
+              <button class="btn-sm btn-danger" onclick="deleteVehiculo(${v.id}, '${v.marca} ${v.modelo}')">Eliminar</button>
+            </td>
+          </tr>
+        `).join('');
+
+      } catch (err) {
+        msg.textContent = err.message;
+      }
+    }
+
+    // ─── Agregar vehículo ─────────────────────────────────────
+
+    // Preview de imagen al seleccionar archivo
+    document.getElementById('new-imagen').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      const wrap = document.getElementById('new-imagen-preview');
+      const img = document.getElementById('new-imagen-preview-img');
+      if (file) {
+        img.src = URL.createObjectURL(file);
+        wrap.style.display = 'block';
+      } else {
+        wrap.style.display = 'none';
+      }
+    });
+
+    document.getElementById('btn-add-vehicle').addEventListener('click', async () => {
+      const msg = document.getElementById('add-vehicle-msg');
+      const placa = document.getElementById('new-placa').value.trim();
+      const marca = document.getElementById('new-marca').value.trim();
+      const modelo = document.getElementById('new-modelo').value.trim();
+      const year = document.getElementById('new-year').value.trim();
+
+      if (!placa || !marca || !modelo || !year) {
+        msg.textContent = 'Completa todos los campos.';
+        msg.style.color = '#ff7a7a';
+        return;
+      }
+
+      msg.textContent = 'Guardando...';
+      msg.style.color = '#ffb347';
+
+      // Usar FormData para poder enviar imagen + campos de texto
+      const formData = new FormData();
+      formData.append('placa', placa);
+      formData.append('marca', marca);
+      formData.append('modelo', modelo);
+      formData.append('year', parseInt(year));
+
+      const imagenFile = document.getElementById('new-imagen').files[0];
+      if (imagenFile) formData.append('imagen', imagenFile);
+
+      try {
+        // Sin Content-Type: el browser lo establece automáticamente con boundary
+        const res = await fetch('http://127.0.0.1:8000/api/vehiculos', {
+          method: 'POST',
+          headers: { Authorization: `Bearer ${token}`, Accept: 'application/json' },
+          body: formData
+        });
+
+        const data = await res.json();
+
+        if (!res.ok) {
+          throw new Error(data.message || (data.errors && Object.values(data.errors).flat().join(' ')) || 'Error al agregar.');
+        }
+
+        msg.textContent = '¡Vehículo agregado exitosamente!';
+        msg.style.color = '#4ade80';
+        document.getElementById('new-placa').value = '';
+        document.getElementById('new-marca').value = '';
+        document.getElementById('new-modelo').value = '';
+        document.getElementById('new-year').value = '';
+        document.getElementById('new-imagen').value = '';
+        document.getElementById('new-imagen-preview').style.display = 'none';
+        loadVehiculos();
+
+      } catch (err) {
+        msg.textContent = err.message;
+        msg.style.color = '#ff7a7a';
+      }
+    });
+
+    // ─── Editar vehículo — abrir modal ────────────────────────
+
+    function openEditModal(id) {
+      const v = allVehiculos.find(x => x.id === id);
+      if (!v) return;
+
+      document.getElementById('edit-id').value = v.id;
+      document.getElementById('edit-placa').value = v.placa;
+      document.getElementById('edit-marca').value = v.marca;
+      document.getElementById('edit-modelo').value = v.modelo;
+      document.getElementById('edit-year').value = v.year;
+      document.getElementById('edit-modal-label').textContent = `ID #${v.id} · ${v.marca} ${v.modelo}`;
+      document.getElementById('edit-msg').textContent = '';
+      document.getElementById('edit-img-msg').textContent = '';
+      document.getElementById('edit-imagen').value = '';
+
+      // Mostrar imagen actual o placeholder
+      const imgEl = document.getElementById('edit-img-current');
+      const placeholder = document.getElementById('edit-img-placeholder');
+      if (v.imagen_url) {
+        imgEl.src = v.imagen_url;
+        imgEl.style.display = 'block';
+        placeholder.style.display = 'none';
+      } else {
+        imgEl.style.display = 'none';
+        placeholder.style.display = 'flex';
+      }
+
+      document.getElementById('edit-modal').classList.add('modal--visible');
+    }
+
+    document.getElementById('edit-modal-close').addEventListener('click', () => {
+      document.getElementById('edit-modal').classList.remove('modal--visible');
+    });
+
+    document.getElementById('edit-modal').addEventListener('click', (e) => {
+      if (e.target === e.currentTarget)
+        document.getElementById('edit-modal').classList.remove('modal--visible');
+    });
+
+    // ─── Guardar edición ──────────────────────────────────────
+
+    document.getElementById('btn-save-edit').addEventListener('click', async () => {
+      const id = document.getElementById('edit-id').value;
+      const msg = document.getElementById('edit-msg');
+      msg.textContent = 'Guardando...';
+      msg.style.color = '#ffb347';
+
+      const body = {
+        placa: document.getElementById('edit-placa').value.trim(),
+        marca: document.getElementById('edit-marca').value.trim(),
+        modelo: document.getElementById('edit-modelo').value.trim(),
+        year: parseInt(document.getElementById('edit-year').value),
+      };
+
+      try {
+        const res = await fetch(`http://127.0.0.1:8000/api/vehiculos/${id}`, {
+          method: 'PUT',
+          headers: headers({ 'Content-Type': 'application/json' }),
+          body: JSON.stringify(body)
+        });
+
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.message || 'Error al actualizar.');
+
+        msg.textContent = '¡Guardado!';
+        msg.style.color = '#4ade80';
+        setTimeout(() => {
+          document.getElementById('edit-modal').classList.remove('modal--visible');
+          loadVehiculos();
+        }, 900);
+
+      } catch (err) {
+        msg.textContent = err.message;
+        msg.style.color = '#ff7a7a';
+      }
+    });
+
+    // ─── Subir / cambiar imagen del vehículo ─────────────────
+
+    document.getElementById('btn-upload-img').addEventListener('click', async () => {
+      const id = document.getElementById('edit-id').value;
+      const msg = document.getElementById('edit-img-msg');
+      const file = document.getElementById('edit-imagen').files[0];
+
+      if (!file) {
+        msg.textContent = 'Selecciona una imagen primero.';
+        msg.style.color = '#ff7a7a';
+        return;
+      }
+
+      msg.textContent = 'Subiendo imagen...';
+      msg.style.color = '#ffb347';
+
+      const formData = new FormData();
+      formData.append('imagen', file);
+
+      try {
+        const res = await fetch(`http://127.0.0.1:8000/api/vehiculos/${id}/imagen`, {
+          method: 'POST',
+          headers: { Authorization: `Bearer ${token}`, Accept: 'application/json' },
+          body: formData
+        });
+
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.message || 'Error al subir la imagen.');
+
+        // Actualizar preview con la imagen recién subida
+        const imgEl = document.getElementById('edit-img-current');
+        imgEl.src = data.imagen_url + '?t=' + Date.now(); // cache bust
+        imgEl.style.display = 'block';
+        document.getElementById('edit-img-placeholder').style.display = 'none';
+
+        msg.textContent = '¡Imagen actualizada!';
+        msg.style.color = '#4ade80';
+        document.getElementById('edit-imagen').value = '';
+
+        // Actualizar la lista local para que la tabla refleje el cambio
+        loadVehiculos();
+
+      } catch (err) {
+        msg.textContent = err.message;
+        msg.style.color = '#ff7a7a';
+      }
+    });
+
+    // ─── Eliminar vehículo ────────────────────────────────────
+
+    async function deleteVehiculo(id, nombre) {
+      if (!confirm(`¿Eliminar el vehículo "${nombre}"?\n\nEsta acción no se puede deshacer.`)) return;
+
+      try {
+        const res = await fetch(`http://127.0.0.1:8000/api/vehiculos/${id}`, {
+          method: 'DELETE',
+          headers: headers()
+        });
+
+        if (!res.ok) {
+          const data = await res.json();
+          throw new Error(data.message || 'No se pudo eliminar.');
+        }
+
+        loadVehiculos();
+
+      } catch (err) {
+        alert('Error: ' + err.message);
+      }
+    }
+
+    // ─── Cargar alquileres ────────────────────────────────────
+
+    async function loadAlquileres() {
+      const msg = document.getElementById('alquileres-msg');
+      const tbody = document.getElementById('alquileres-tbody');
+      msg.textContent = 'Cargando...';
+      tbody.innerHTML = '';
+
+      try {
+        const res = await fetch('http://127.0.0.1:8000/api/alquileres', { headers: headers() });
+        if (!res.ok) throw new Error('No se pudieron cargar los alquileres.');
+
+        const alquileres = await res.json();
+
+        // Actualizar stat de alquileres totales
+        document.getElementById('s-rentals').textContent = alquileres.length;
+
+        msg.textContent = '';
+
+        if (!alquileres.length) {
+          msg.textContent = 'No hay alquileres registrados.';
+          return;
+        }
+
+        tbody.innerHTML = alquileres.map(a => {
+          const st = getRentalStatus(a.inicio, a.fin);
+          return `
+            <tr>
+              <td style="color:var(--muted);">#${a.id}</td>
+              <td><strong>${a.cliente}</strong></td>
+              <td style="color:var(--muted); font-size:0.85rem;">${a.correo}</td>
+              <td>${vehiculosMap[a.vehiculo_id] || 'Vehículo #' + a.vehiculo_id}</td>
+              <td>${formatDate(a.inicio)}</td>
+              <td>${formatDate(a.fin)}</td>
+              <td>${formatMoney(a.precio)}</td>
+              <td><span class="status-pill ${st.cls}">${st.label}</span></td>
+              <td>
+                <button class="btn-sm btn-danger" onclick="deleteAlquiler(${a.id})">Eliminar</button>
+              </td>
+            </tr>
+          `;
+        }).join('');
+
+      } catch (err) {
+        msg.textContent = err.message;
+      }
+    }
+
+    // ─── Eliminar alquiler ────────────────────────────────────
+
+    async function deleteAlquiler(id) {
+      if (!confirm(`¿Eliminar el alquiler #${id}?\n\nEsta acción no se puede deshacer.`)) return;
+
+      try {
+        const res = await fetch(`http://127.0.0.1:8000/api/alquileres/${id}`, {
+          method: 'DELETE',
+          headers: headers()
+        });
+
+        if (!res.ok) {
+          const data = await res.json();
+          throw new Error(data.message || 'No se pudo eliminar.');
+        }
+
+        loadAlquileres();
+        loadVehiculos();
+
+      } catch (err) {
+        alert('Error: ' + err.message);
+      }
+    }
+
+    // ─── Inicio ───────────────────────────────────────────────
+
+    loadVehiculos();
+  </script>
+</body>
+</html>

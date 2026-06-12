@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contacto | RentAR</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header>
+    <div class="container nav-inner">
+      <a class="brand" href="../index.html">
+        <span>Rent</span>AR
+      </a>
+      <nav>
+        <ul>
+          <li><a href="vehiculos.html">Vehículos</a></li>
+          <li><a href="beneficios.html">Beneficios</a></li>
+          <li><a href="contacto.html" style="color: var(--text);">Contacto</a></li>
+          <li><a href="dashboard.html">Mi cuenta</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <section class="page-hero">
+      <p class="highlight">Estamos aquí para ti</p>
+      <h1>Contáctanos</h1>
+      <p>Nuestro equipo está listo para ayudarte con tu reserva o cualquier consulta.</p>
+    </section>
+
+    <!-- Tarjetas de contacto -->
+    <div class="contact-grid section" style="padding-top: 0; margin-bottom: 2.5rem;">
+      <div class="contact-card">
+        <h3>Teléfono</h3>
+        <p style="font-size: 1.1rem; color: var(--text); font-weight: 600;">(502) 2261-3575</p>
+        <p>Lunes a viernes, 8am – 6pm</p>
+      </div>
+      <div class="contact-card">
+        <h3>WhatsApp</h3>
+        <p style="font-size: 1.1rem; color: var(--text); font-weight: 600;">(502) 4019-3131</p>
+        <p>Disponible las 24 horas, todos los días</p>
+      </div>
+      <div class="contact-card">
+        <h3>Correo electrónico</h3>
+        <p style="font-size: 1.1rem; color: var(--text); font-weight: 600;">hola@rentar.com</p>
+        <p>Respondemos en menos de 2 horas</p>
+      </div>
+    </div>
+
+    <!-- Formulario de contacto -->
+    <section style="max-width: 560px; margin-bottom: 80px;">
+      <div class="form-card">
+        <div class="form-card__header">
+          <h2>Envíanos un mensaje</h2>
+          <p>Cuéntanos en qué podemos ayudarte y te respondemos a la brevedad.</p>
+        </div>
+
+        <div class="form-field">
+          <label>Nombre</label>
+          <input type="text" class="input" id="contact-nombre" placeholder="Tu nombre completo">
+        </div>
+
+        <div class="form-field">
+          <label>Correo electrónico</label>
+          <input type="email" class="input" id="contact-correo" placeholder="tu@correo.com">
+        </div>
+
+        <div class="form-field">
+          <label>Mensaje</label>
+          <textarea class="input" id="contact-mensaje" rows="4"
+                    placeholder="¿En qué podemos ayudarte?"></textarea>
+        </div>
+
+        <button class="button" id="contact-btn" style="width: 100%;" onclick="enviarMensaje()">
+          Enviar mensaje
+        </button>
+        <p class="message" id="contact-message"></p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="container footer">
+    <small>© 2026 RentAR. Todos los derechos reservados.</small>
+  </footer>
+
+  <script>
+    function enviarMensaje() {
+      const nombre = document.getElementById('contact-nombre').value.trim();
+      const correo = document.getElementById('contact-correo').value.trim();
+      const mensaje = document.getElementById('contact-mensaje').value.trim();
+      const msg = document.getElementById('contact-message');
+
+      if (!nombre || !correo || !mensaje) {
+        msg.textContent = 'Por favor completa todos los campos.';
+        msg.style.color = '#ff7a7a';
+        return;
+      }
+
+      msg.textContent = '¡Mensaje enviado! Te responderemos pronto.';
+      msg.style.color = '#1a6b30';
+      document.getElementById('contact-nombre').value = '';
+      document.getElementById('contact-correo').value = '';
+      document.getElementById('contact-mensaje').value = '';
+    }
+  </script>
+</body>
+</html>

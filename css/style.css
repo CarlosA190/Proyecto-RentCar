@@ -1,0 +1,1185 @@
+﻿:root {
+  --bg: #071a41;
+  --surface: #ffffff;
+  --surface-soft: rgba(255, 255, 255, 0.12);
+  --accent: #0f6cff;
+  --accent-dark: #0b4fbd;
+  --text: #f5f8ff;
+  --text-dark: #071a41;
+  --muted: #ced9f2;
+  --border: rgba(255, 255, 255, 0.12);
+  --shadow: 0 30px 70px rgba(2, 16, 47, 0.32);
+  font-family: Inter, system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--text);
+  background: radial-gradient(circle at top, rgba(15, 108, 255, 0.18), transparent 22%),
+              linear-gradient(180deg, #0b1e4f 0%, #071a41 45%, #020816 100%);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+.input,
+select {
+  font: inherit;
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(4, 22, 61, 0.96);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(18px);
+}
+
+.container {
+  width: min(1140px, calc(100% - 32px));
+  margin: 0 auto;
+}
+
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 22px 0;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-size: 1.2rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--surface);
+}
+
+.brand span {
+  color: var(--accent);
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 1.5rem;
+  padding: 0;
+  margin: 0;
+  align-items: center;
+}
+
+nav ul li {
+  font-size: 0.95rem;
+}
+
+nav ul li a {
+  color: var(--muted);
+  transition: color 0.2s ease;
+}
+
+nav ul li a:hover {
+  color: var(--surface);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.button,
+.button-alt {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  font-weight: 600;
+  transition: transform 0.25s ease, background 0.25s ease, color 0.25s ease;
+}
+
+.button {
+  padding: 0.95rem 1.7rem;
+  background: linear-gradient(135deg, #2a83ff, #1664ff);
+  color: #fff;
+}
+
+.button-alt {
+  padding: 0.9rem 1.4rem;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--surface);
+}
+
+.button:hover,
+.button-alt:hover {
+  transform: translateY(-1px);
+}
+
+main {
+  padding: 30px 0 80px;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(320px, 0.95fr);
+  gap: 2rem;
+  align-items: start;
+  padding-top: 16px;
+}
+
+.hero-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  font-size: 0.9rem;
+  color: var(--surface);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+.hero-copy h1 {
+  margin: 0;
+  font-size: clamp(2.8rem, 4vw, 4.6rem);
+  line-height: 1.02;
+  max-width: 780px;
+}
+
+.hero-copy p {
+  max-width: 680px;
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.8;
+  font-size: 1.05rem;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.hero-info-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.info-card {
+  padding: 1.2rem 1rem;
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.info-card strong {
+  display: block;
+  font-size: 1.15rem;
+  margin-bottom: 0.45rem;
+}
+
+.info-card span {
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+    .reserve-card {
+  padding: 1rem 1rem;
+  border-radius: 20px;
+  background: #ffffff;
+  box-shadow: 0 18px 40px rgba(7, 24, 64, 0.14);
+}
+
+.reserve-header h2 {
+  margin: 0 0 0.25rem;
+  color: var(--text-dark);
+  font-size: clamp(1.4rem, 2.2vw, 1.8rem);
+}
+
+.reserve-header p {
+  margin: 0 0 0.9rem;
+  color: #6b7898;
+  line-height: 1.5;
+  font-size: 0.95rem;
+}
+
+.reserve-form {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.form-row {
+  display: grid;
+  gap: 0.28rem;
+}
+
+.form-row label {
+  color: #60709f;
+  font-size: 0.85rem;
+}
+
+.input,
+select {
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid rgba(12, 34, 78, 0.12);
+  border-radius: 10px;
+  background: #fbfdff;
+  color: #071a41;
+  font-size: 0.95rem;
+}
+
+/* two-column compact row for short fields */
+.form-row.two-col {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+
+.form-row.two-col .field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.28rem;
+}
+
+.input:focus,
+select:focus {
+  outline: none;
+  border-color: rgba(15, 108, 255, 0.35);
+  box-shadow: 0 0 0 4px rgba(15, 108, 255, 0.08);
+}
+
+.submit-button {
+  margin-top: 0.35rem;
+  width: 100%;
+  padding: 0.7rem 1rem;
+  font-size: 0.98rem;
+}
+
+.section {
+  padding-top: 70px;
+}
+
+.section-heading {
+  max-width: 720px;
+  margin-bottom: 2rem;
+}
+
+.section-heading h2 {
+  margin: 0 0 0.65rem;
+  font-size: clamp(2rem, 3vw, 2.8rem);
+}
+
+.section-heading p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.feature-item {
+  padding: 1.35rem 1.2rem;
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.feature-item h3 {
+  margin: 0 0 0.75rem;
+  color: var(--surface);
+}
+
+.feature-item p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.vehicle-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.vehicle-card {
+  background: #ffffff;
+  border-radius: 28px;
+  overflow: hidden;
+  box-shadow: 0 25px 55px rgba(7, 24, 64, 0.16);
+  display: grid;
+  grid-template-rows: auto 1fr;
+}
+
+.vehicle-card img {
+  width: 100%;
+  display: block;
+  aspect-ratio: 16 / 11;
+  object-fit: cover;
+}
+
+.vehicle-card__content {
+  padding: 1.35rem;
+  display: grid;
+  gap: 0.95rem;
+}
+
+.vehicle-card__content h3 {
+  margin: 0;
+  color: #071a41;
+}
+
+.vehicle-card__content p {
+  margin: 0;
+  color: #596f95;
+}
+
+.vehicle-meta {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.65rem;
+  color: #6f7a9d;
+  font-size: 0.9rem;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.contact-card {
+  padding: 1.5rem;
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.contact-card h3 {
+  margin: 0 0 0.6rem;
+  color: var(--surface);
+}
+
+.contact-card p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.footer {
+  background: rgba(4, 22, 61, 0.98);
+  color: var(--muted);
+  padding: 26px 0 30px;
+}
+
+.footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.footer-links {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.footer-links a {
+  color: var(--muted);
+}
+
+@media (max-width: 960px) {
+  .hero {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-info-grid,
+  .features,
+  .vehicle-grid,
+  .contact-grid,
+  .footer-inner {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 720px) {
+  .nav-inner {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  nav ul {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .actions {
+    justify-content: center;
+  }
+
+  .hero-copy h1 {
+    font-size: 2.6rem;
+  }
+
+  .vehicle-meta {
+    grid-template-columns: 1fr;
+  }
+  .form-row.two-col {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   AUTH PAGES — login.html / register.html
+   ═══════════════════════════════════════════════════════════ */
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(4, 22, 61, 0.96);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(18px);
+}
+
+.auth-page {
+  padding: 48px 0 80px;
+}
+
+.hero-text {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.hero-text h1 {
+  margin: 0;
+  font-size: clamp(2rem, 3.5vw, 3.4rem);
+  line-height: 1.1;
+}
+
+.hero-text p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+.highlight {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  font-size: 0.9rem;
+  color: #7fb3ff;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  width: fit-content;
+}
+
+.hero-badges {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.badge {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.85rem 1rem;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.badge > span {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #7fb3ff;
+  background: rgba(15, 108, 255, 0.18);
+  padding: 0.3rem 0.6rem;
+  border-radius: 8px;
+  white-space: nowrap;
+}
+
+.badge > div {
+  font-size: 0.9rem;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.badge strong {
+  display: block;
+  color: var(--text);
+}
+
+/* ─── Form card (panel blanco) ─────────────────────────── */
+
+.form-card {
+  background: #ffffff;
+  border-radius: 24px;
+  padding: 2rem;
+  box-shadow: 0 25px 60px rgba(2, 16, 47, 0.22);
+  color: var(--text-dark);
+}
+
+.form-card__header {
+  margin-bottom: 1.5rem;
+}
+
+.form-card__header h2 {
+  margin: 0 0 0.4rem;
+  color: var(--text-dark);
+  font-size: 1.6rem;
+}
+
+.form-card__header p {
+  margin: 0;
+  color: #596f95;
+  line-height: 1.6;
+  font-size: 0.95rem;
+}
+
+.form-field {
+  display: grid;
+  gap: 0.3rem;
+  margin-bottom: 1rem;
+}
+
+.form-field label {
+  font-size: 0.88rem;
+  color: #60709f;
+  font-weight: 500;
+}
+
+.form-card .button {
+  width: 100%;
+  margin-top: 0.5rem;
+}
+
+.small-link {
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.message {
+  margin: 0.75rem 0 0;
+  font-size: 0.9rem;
+  min-height: 1.2em;
+  color: #ff7a7a;
+}
+
+textarea.input {
+  resize: vertical;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   DASHBOARD — dashboard.html
+   ═══════════════════════════════════════════════════════════ */
+
+.dashboard-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.card {
+  padding: 1.2rem 1rem;
+  border-radius: 16px;
+  background: rgba(15, 108, 255, 0.1);
+  border: 1px solid rgba(15, 108, 255, 0.2);
+  text-align: center;
+}
+
+.card h3 {
+  margin: 0 0 0.35rem;
+  font-size: 2rem;
+  color: #d6e8ff;
+}
+
+.card p {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #8baecf;
+}
+
+/* ─── Tabla de alquileres ───────────────────────────────── */
+
+.rental-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+  color: var(--text-dark);
+}
+
+.rental-table th,
+.rental-table td {
+  padding: 0.75rem 1rem;
+  text-align: left;
+  border-bottom: 1px solid rgba(12, 34, 78, 0.1);
+}
+
+.rental-table th {
+  font-weight: 600;
+  color: #596f95;
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.rental-table tr:hover td {
+  background: rgba(15, 108, 255, 0.03);
+}
+
+/* ─── Status pills ──────────────────────────────────────── */
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.status-pill--active    { background: #d4f5dd; color: #1a6b30; }
+.status-pill--completed { background: #e0e5f0; color: #3d4a69; }
+.status-pill--warning   { background: #fff3cc; color: #7a5300; }
+.status-pill--urgent    { background: #ffe0e0; color: #8b1a1a; }
+.status-pill--pending   { background: #e8eaf6; color: #3949ab; }
+
+/* ═══════════════════════════════════════════════════════════
+   VEHÍCULOS PAGE — vehiculos.html
+   ═══════════════════════════════════════════════════════════ */
+
+.page-hero {
+  padding: 40px 0 24px;
+}
+
+.page-hero h1 {
+  margin: 0 0 0.5rem;
+  font-size: clamp(1.8rem, 3vw, 2.6rem);
+}
+
+.page-hero p {
+  margin: 0;
+  color: var(--muted);
+}
+
+/* ─── Filter tab buttons ────────────────────────────────── */
+
+.filter-tabs {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 2rem;
+}
+
+.filter-btn {
+  padding: 0.55rem 1.2rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.filter-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--text);
+}
+
+.filter-btn.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+/* ─── Dark vehicle cards ────────────────────────────────── */
+
+.vehicle-card--dark {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 24px;
+  padding: 1.5rem;
+  transition: background 0.2s;
+}
+
+.vehicle-card--dark:hover {
+  background: rgba(255, 255, 255, 0.09);
+}
+
+.vehicle-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.vehicle-card__top h3 {
+  margin: 0;
+  font-size: 1.1rem;
+  color: var(--text);
+}
+
+.vehicle-plate {
+  margin: 0 0 0.75rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+  letter-spacing: 0.04em;
+}
+
+.card-disponible {
+  margin: 0 0 1rem;
+  font-size: 0.88rem;
+  color: #ffb347;
+}
+
+.button--disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* ─── Rental Modal ──────────────────────────────────────── */
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(2, 8, 22, 0.75);
+  backdrop-filter: blur(6px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  padding: 1rem;
+}
+
+.modal-overlay.modal--visible {
+  display: flex;
+}
+
+.modal-card {
+  background: #ffffff;
+  border-radius: 24px;
+  padding: 2rem;
+  width: min(520px, 100%);
+  max-height: 90vh;
+  overflow-y: auto;
+  position: relative;
+  color: var(--text-dark);
+  box-shadow: 0 40px 80px rgba(2, 16, 47, 0.4);
+}
+
+.modal-card h2 {
+  margin: 0 0 0.25rem;
+  color: var(--text-dark);
+}
+
+.modal-card #modal-vehicle-label {
+  color: #596f95;
+  margin: 0 0 1.5rem;
+  font-size: 0.95rem;
+}
+
+.modal-close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: #596f95;
+  line-height: 1;
+  padding: 0.25rem 0.5rem;
+}
+
+.modal-close:hover {
+  color: var(--text-dark);
+}
+
+.modal-card .form-field label {
+  color: #60709f;
+}
+
+.modal-card .button {
+  width: 100%;
+  margin-top: 0.5rem;
+  cursor: pointer;
+  border: none;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   ADMIN PANEL — admin.html
+   ═══════════════════════════════════════════════════════════ */
+
+.admin-page {
+  padding: 32px 0 80px;
+}
+
+/* ─── Tabs de navegación ─────────────────────────────────── */
+
+.admin-tabs {
+  display: flex;
+  gap: 0.25rem;
+  border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+  margin-bottom: 2rem;
+}
+
+.tab-btn {
+  padding: 0.7rem 1.4rem;
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  color: var(--muted);
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+  margin-bottom: -2px;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.tab-btn:hover {
+  color: var(--text);
+}
+
+.tab-btn.active {
+  color: var(--text);
+  border-bottom-color: var(--accent);
+}
+
+.tab-content {
+  display: none;
+}
+
+.tab-content.active {
+  display: block;
+}
+
+/* ─── Stats grid del admin ───────────────────────────────── */
+
+.admin-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.admin-stat-card {
+  padding: 1.2rem 1rem;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  text-align: center;
+}
+
+.admin-stat-card h3 {
+  margin: 0 0 0.3rem;
+  font-size: 2rem;
+  color: var(--text);
+}
+
+.admin-stat-card p {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+/* ─── Tabla de admin ────────────────────────────────────── */
+
+.admin-table-wrap {
+  overflow-x: auto;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  padding: 0 0 0.5rem;
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  color: var(--text);
+}
+
+.admin-table th,
+.admin-table td {
+  padding: 0.8rem 1rem;
+  text-align: left;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.admin-table th {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.admin-table tr:last-child td {
+  border-bottom: none;
+}
+
+.admin-table tr:hover td {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+/* ─── Botones de acción ─────────────────────────────────── */
+
+.btn-sm {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.3rem 0.7rem;
+  border-radius: 8px;
+  border: none;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.btn-sm:hover {
+  opacity: 0.82;
+}
+
+.btn-edit {
+  background: rgba(15, 108, 255, 0.18);
+  color: #7fb3ff;
+}
+
+.btn-danger {
+  background: rgba(220, 38, 38, 0.18);
+  color: #fca5a5;
+  margin-left: 0.35rem;
+}
+
+/* ─── Formulario de agregar vehículo ────────────────────── */
+
+.add-vehicle-form {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+  max-width: 560px;
+}
+
+.add-vehicle-form h3 {
+  margin: 0 0 1.2rem;
+  font-size: 1.1rem;
+}
+
+.add-vehicle-form .form-row-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.add-vehicle-form .button {
+  cursor: pointer;
+  border: none;
+}
+
+/* ─── Modal de edición de vehículo ──────────────────────── */
+
+.edit-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(2, 8, 22, 0.75);
+  backdrop-filter: blur(6px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 200;
+  padding: 1rem;
+}
+
+.edit-modal-overlay.modal--visible {
+  display: flex;
+}
+
+/* ─── Sección header con botón ──────────────────────────── */
+
+.section-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.section-header-row h2 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+@media (max-width: 960px) {
+  .admin-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 720px) {
+  .admin-stats {
+    grid-template-columns: 1fr 1fr;
+  }
+  .add-vehicle-form .form-row-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   IMÁGENES DE VEHÍCULOS
+   ═══════════════════════════════════════════════════════════ */
+
+/* Thumbnail en tabla de admin */
+.admin-thumb {
+  width: 60px;
+  height: 42px;
+  object-fit: cover;
+  border-radius: 8px;
+  display: block;
+}
+
+.admin-thumb-placeholder {
+  width: 60px;
+  height: 42px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.65rem;
+  color: var(--muted);
+  text-align: center;
+  line-height: 1.3;
+}
+
+/* Preview de imagen en modal de edición */
+.img-preview-wrap {
+  margin-bottom: 1rem;
+}
+
+.img-preview-wrap img {
+  width: 100%;
+  max-height: 180px;
+  object-fit: cover;
+  border-radius: 12px;
+  display: block;
+}
+
+.img-preview-placeholder {
+  width: 100%;
+  height: 120px;
+  border-radius: 12px;
+  background: rgba(12, 34, 78, 0.06);
+  border: 2px dashed rgba(12, 34, 78, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #8baecf;
+  font-size: 0.9rem;
+}
+
+/* Input de archivo estilizado */
+.file-input-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.file-input-wrap label {
+  font-size: 0.88rem;
+  color: #60709f;
+  font-weight: 500;
+}
+
+input[type="file"].input {
+  padding: 0.45rem 0.75rem;
+  cursor: pointer;
+}
+
+input[type="file"].input::-webkit-file-upload-button {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 0.3rem 0.8rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  margin-right: 0.75rem;
+}
+
+/* Separador en modales */
+.modal-divider {
+  border: none;
+  border-top: 1px solid rgba(12, 34, 78, 0.1);
+  margin: 1.25rem 0;
+}
+
+/* Imagen en tarjeta oscura (vehiculos.html) */
+.vehicle-card--dark .vehicle-img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 16px 16px 0 0;
+  display: block;
+  margin: -1.5rem -1.5rem 1rem -1.5rem;
+  width: calc(100% + 3rem);
+}
+
+/* Imagen en tarjeta blanca (index.html showcase) */
+.vehicle-card .vehicle-img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  display: block;
+}
